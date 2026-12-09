@@ -9,7 +9,7 @@ const TREATMENTS = [
     index: "01",
     title: "Traditional Thai Massage",
     desc: "Stretching and acupressure along the body's energy lines.",
-    price: "THB 600",
+    prices: ["THB 600", "THB 900", "THB 1,200"],
     photo: "/assets/images/hero-detail.png",
     gold: false,
   },
@@ -17,7 +17,7 @@ const TREATMENTS = [
     index: "02",
     title: "Aroma Oil Massage",
     desc: "Long, flowing strokes with warm aromatic oils.",
-    price: "THB 600",
+    prices: ["THB 600", "THB 900", "THB 1,200"],
     photo: "/assets/images/treatment-hover.png",
     gold: true,
   },
@@ -25,7 +25,7 @@ const TREATMENTS = [
     index: "03",
     title: "Four Hands Massage",
     desc: "Two therapists in perfect rhythm.",
-    price: "THB 1,200",
+    prices: ["THB 1,200", "THB 1,800", "THB 2,400"],
     photo: "/assets/images/bento-tile.png",
     gold: false,
   },
@@ -68,14 +68,14 @@ export default function Treatments() {
             </span>
             <span className={styles.tMeta}>
               <span className={styles.tDurations}>
-                <span className={styles.pill}>60 min</span>
-                <span className={styles.pill}>90 min</span>
-                <span className={styles.pill}>120 min</span>
+                <span className={styles.pill}>60 min/{t.prices[0]}</span>
+                <span className={styles.pill}>90 min/{t.prices[1]}</span>
+                <span className={styles.pill}>120 min/{t.prices[2]}</span>
               </span>
-              <span className={styles.tPrice}>
+              {/* <span className={styles.tPrice}>
                 <span className={styles.tFrom}>from</span>
-                <span className={styles.tAmount}>{t.price}</span>
-              </span>
+                <span className={styles.tAmount}>{t.prices[0]}</span>
+              </span> */}
             </span>
             <span className={styles.tCircle}>
               <Icon name="arrow-right" size={22} />
