@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Icon from "../Icon";
 import Reveal from "../Reveal";
 import shared from "../../styles/shared.module.css";
@@ -19,7 +18,7 @@ const TREATMENTS = [
     desc: "Long, flowing strokes with warm aromatic oils.",
     prices: ["THB 600", "THB 900", "THB 1,200"],
     photo: "/assets/images/treatment-hover.png",
-    gold: true,
+    gold: false,
   },
   {
     index: "03",
@@ -31,11 +30,7 @@ const TREATMENTS = [
   },
 ];
 
-const DEFAULT_PHOTO = "/assets/images/treatment-hover.png";
-
 export default function Treatments() {
-  const [hoverSrc, setHoverSrc] = useState(DEFAULT_PHOTO);
-
   return (
     <section className={`${shared.section} ${styles.treatments}`} id="treatments">
       <Reveal className={shared.splitHeader}>
@@ -56,21 +51,31 @@ export default function Treatments() {
             key={t.index}
             href="#"
             className={styles.treatmentRow}
-            onMouseEnter={() => setHoverSrc(t.photo)}
-            onMouseLeave={() => setHoverSrc(DEFAULT_PHOTO)}
           >
             <span className={styles.tTop}>
               <span className={styles.tIndex}>{t.index}</span>
               <span className={styles.tTitleWrap}>
                 <span className={`${styles.tTitle} ${t.gold ? shared.goldGrad : ""}`}>{t.title}</span>
                 <span className={styles.tDesc}>{t.desc}</span>
+                <span className={styles.cursorPhotoWrap} aria-hidden="true">
+                  <img className={styles.cursorPhoto} src={t.photo} alt="" loading="lazy" />
+                </span>
               </span>
             </span>
             <span className={styles.tMeta}>
               <span className={styles.tDurations}>
-                <span className={styles.pill}>60 min/{t.prices[0]}</span>
-                <span className={styles.pill}>90 min/{t.prices[1]}</span>
-                <span className={styles.pill}>120 min/{t.prices[2]}</span>
+                <span className={styles.durationGroup}>
+                  <span className={styles.durationLabel}>60 mins</span>
+                  <span className={styles.durationPrice}>{t.prices[0]}</span>
+                </span>
+                <span className={styles.durationGroup}>
+                  <span className={styles.durationLabel}>90 mins</span>
+                  <span className={styles.durationPrice}>{t.prices[1]}</span>
+                </span>
+                <span className={styles.durationGroup}>
+                  <span className={styles.durationLabel}>120 mins</span>
+                  <span className={styles.durationPrice}>{t.prices[2]}</span>
+                </span>
               </span>
               {/* <span className={styles.tPrice}>
                 <span className={styles.tFrom}>from</span>
@@ -82,10 +87,6 @@ export default function Treatments() {
             </span>
           </Reveal>
         ))}
-      </div>
-
-      <div className={styles.cursorPhotoWrap}>
-        <img className={styles.cursorPhoto} src={hoverSrc} alt="" />
       </div>
 
       <p className={styles.finePrint}>
