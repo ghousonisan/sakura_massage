@@ -9,7 +9,7 @@
   display:flex; align-items:center; justify-content:center; color:var(--gold-500);
 }
 .footerWordmark{
-  font-family:var(--serif); font-weight:600; font-size:clamp(70px,18vw,250px); letter-spacing:10px;
+  font-family:var(--serif); font-weight:600; font-size:clamp(40px,18vw,250px); letter-spacing:.04em;
   text-align:center; width:100%; margin:0; line-height:.85;
   background:linear-gradient(180deg,var(--gold-200),var(--gold-500) 55%, var(--gold-600));
   -webkit-background-clip:text; background-clip:text; color:transparent;

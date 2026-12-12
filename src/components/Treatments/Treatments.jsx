@@ -33,10 +33,10 @@ const TREATMENTS = [
 export default function Treatments() {
   return (
     <section className={`${shared.section} ${styles.treatments}`} id="treatments">
-      <Reveal className={shared.splitHeader}>
-        <div className={shared.splitLeft}>
-          <p className={`${shared.eyebrow} ${shared.eyebrowGold500}`}>Treatments</p>
-          <h2 className={`${shared.hXl} ${shared.goldGrad}`}>Choose your ritual.</h2>
+      <Reveal className={`${shared.splitHeader} ${styles.header}`}>
+        <div className={`${shared.splitLeft} ${styles.headerLeft}`}>
+          <p className={`${shared.eyebrow} ${shared.eyebrowGold500} ${styles.eyebrow}`}>Treatments</p>
+          <h2 className={`${shared.hXl} ${shared.goldGrad} ${styles.heading}`}>Choose your ritual.</h2>
         </div>
         <p className={`${shared.splitDesc} ${shared.splitDescLight} ${styles.headerDesc}`}>
           Every treatment comes in 60, 90 or 120 minutes (90 min is 1.5×, 120 min is 2× the 60-min price).

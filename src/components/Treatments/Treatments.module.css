@@ -76,40 +76,35 @@
 .finePrint{ font-size:14px; color:var(--text-light); margin-top:32px; }
 
 @media (max-width: 900px){
+  section.treatments{ padding:72px 20px; }
+  div.header{ margin-bottom:20px; }
+  div.headerLeft{ gap:20px; }
+  p.eyebrow{ margin:0; letter-spacing:2.8px; line-height:1.4; }
+  h2.heading{ font-size:40px; line-height:1; }
+  .headerDesc{ display:none; }
+
   .treatmentRow{
-    display:grid; grid-template-columns:1fr auto; column-gap:16px; row-gap:10px;
-    padding:20px 0; align-items:start;
+    display:grid; grid-template-columns:1fr auto; column-gap:12px; row-gap:16px;
+    padding:20px 0; align-items:center;
   }
-  .treatmentRow:hover{ padding:20px 16px; }
+  .treatmentRow:hover{ padding:20px 12px; }
 
   .tTop, .tMeta{ display:flex; }
 
-  .tTop{ grid-column:1; align-items:flex-start; gap:16px; }
-  .tIndex{ font-size:28px; }
-  .tTitleWrap{ gap:2px; }
-  .tTitle{ font-size:22px; }
+  .tTop{ grid-column:1; grid-row:1; align-items:center; gap:12px; min-width:0; }
+  .tIndex{ font-size:24px; }
+  .tTitleWrap{ flex:1 1 0; gap:0; }
+  .tTitle{ font-size:26px; line-height:1.1; }
   .tDesc{ display:none; }
 
   .tCircle{ grid-column:2; grid-row:1; width:44px; height:44px; }
+  .tCircle svg{ width:20px; height:20px; }
 
-  .tMeta{
-    grid-column:1 / -1; grid-row:2; align-items:baseline; gap:0;
-    font-size:15px; flex-wrap:wrap;
-  }
-  .tDurations{ gap:0; flex-direction:row; }
-  .durationGroup{ flex-direction:row; align-items:baseline; gap:4px; }
-  .durationGroup:not(:last-child)::after{ content:" · "; color:var(--text-light); }
-  .durationLabel{
-    border:none; border-radius:0; padding:0; font-size:15px; color:var(--text-light); font-weight:400;
-  }
-  .durationPrice{
-    min-width:0; background:none; border:none; border-radius:0; padding:0; font-size:15px; font-weight:400; color:var(--text-light);
-  }
-  .tPrice{ flex-direction:row; align-items:baseline; gap:4px; width:auto; }
-  .tPrice::before{ content:" · "; }
-  .tFrom{ font-size:15px; color:var(--text-light); }
-  .tAmount{ font-size:15px; font-weight:400; color:var(--text-light); }
+  .tMeta{ grid-column:1 / -1; grid-row:2; }
+  .tDurations{ width:100%; gap:8px; flex-wrap:nowrap; }
+  .durationGroup{ flex:1 1 0; min-width:0; }
+  .durationLabel{ padding:3px 8px; border-radius:10px 10px 0 0; font-size:11px; }
+  .durationPrice{ padding:6px 8px; border-radius:0 10px 10px 10px; font-size:15px; }
 
-  .cursorPhoto{ display:none; }
-  .headerDesc{ display:none; }
+  .finePrint{ margin-top:20px; line-height:1.5; }
 }
